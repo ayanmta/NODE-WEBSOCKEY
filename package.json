@@ -1,0 +1,24 @@
+{
+  "name": "node-websockey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo starter: agent-runtime, chatbot-ui, React app",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n runtime,web -c blue,green \"npm run dev:runtime\" \"npm run dev:web\"",
+    "dev:runtime": "npm run dev -w @node-websockey/server",
+    "dev:web": "npm run dev -w @node-websockey/web",
+    "dev:static": "npm run dev -w @node-websockey/server -- --ui=static",
+    "build": "npm run build -w @node-websockey/shared && npm run build -w @node-websockey/ag-ui && npm run build -w @node-websockey/runtime && npm run build -w @node-websockey/server && npm run build -w @node-websockey/web",
+    "start": "npm run start -w @node-websockey/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node-WebSockey — Hello World</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <h1>Node-WebSockey</h1>
+        <p class="subtitle">UI layer ↔ Runtime ↔ AG-UI agent</p>
+        <span id="status" class="status status--connecting">Connecting…</span>
+      </header>
+
+      <section class="panel">
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
+
+      <form id="form" class="composer">
+        <input
+          id="input"
+          type="text"
+          placeholder="Say hello…"
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
